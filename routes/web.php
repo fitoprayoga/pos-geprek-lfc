@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\SesiOutletController;
 use App\Http\Controllers\StokController;
 use App\Http\Controllers\TransaksiController;
@@ -43,6 +44,14 @@ Route::middleware(['auth', 'role:OWNER'])->group(function () {
     Route::patch('/menu/{id}/status', [MenuController::class, 'deactivateMenu'])->name('menu.status');
     Route::delete('/menu/{id}', [MenuController::class, 'destroyMenu'])->name('menu.destroy');
     Route::post('/menu/bahan-baku', [MenuController::class, 'storeBahanBaku'])->name('menu.bahan-baku.store');
+
+    // Pengaturan Outlet & Akun
+    Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
+    Route::put('/pengaturan/outlet/{id}', [PengaturanController::class, 'updateOutlet'])->name('pengaturan.outlet.update');
+    Route::post('/pengaturan/kasir', [PengaturanController::class, 'storeKasir'])->name('pengaturan.kasir.store');
+    Route::put('/pengaturan/kasir/{id}', [PengaturanController::class, 'updateKasir'])->name('pengaturan.kasir.update');
+    Route::patch('/pengaturan/kasir/{id}/status', [PengaturanController::class, 'toggleStatusKasir'])->name('pengaturan.kasir.status');
+    Route::put('/pengaturan/owner/password', [PengaturanController::class, 'updateOwner'])->name('pengaturan.owner.password');
 });
 
 // Route Area POS KASIR (Terproteksi Auth & Role KASIR)
