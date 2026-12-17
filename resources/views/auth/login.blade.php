@@ -41,7 +41,7 @@
             </div>
 
             {{-- Judul & Subjudul --}}
-            <h1 class="text-2xl font-extrabold text-stone-900 text-center tracking-tight mb-1.5">Masuk</h1>
+            <h1 class="text-2xl font-extrabold text-stone-900 text-center tracking-tight mb-1.5">Lana Fried Chicken</h1>
             <p class="text-xs text-stone-500 text-center mb-6 leading-relaxed">Silakan masukkan username dan kata sandi Anda</p>
 
             {{-- Alert Notifikasi Error Validasi --}}
@@ -112,7 +112,7 @@
 
         {{-- Footer Branding --}}
         <p class="text-[11px] font-bold text-stone-400 tracking-[0.25em] uppercase text-center mt-6">
-            LANA FRIED CHICKEN
+            APLIKASI POS GEPREK LFC
         </p>
     </div>
 
